@@ -1,0 +1,154 @@
+---
+import Layout from '../layouts/Layout.astro';
+import Skills from '../components/Skills';
+import db from '../lib/db';
+
+const projects = db.prepare('SELECT * FROM projects').all();
+---
+
+<Layout title="Zero Miyazawa - Portfolio">
+  <main class="min-h-screen">
+    <!-- Hero Section -->
+    <section class="min-h-screen flex items-center justify-center px-4 relative overflow-hidden">
+      <div class="absolute inset-0 bg-gradient-to-br from-gray-900 via-blue-900 to-gray-900 opacity-90"></div>
+      <div class="absolute inset-0" style="background-image: url('/profile.png'); background-size: cover; background-position: center; opacity: 0.15;"></div>
+      <nav class="fixed top-0 left-0 right-0 z-50 bg-gray-900/80 backdrop-blur-sm border-b border-gray-800">
+        <div class="max-w-6xl mx-auto px-4 py-4 flex items-center">
+          <a href="#" class="text-xl font-bold text-white mr-auto">Zero Miyazawa</a>
+          <div class="flex gap-6 items-center">
+            <a href="#about" class="text-gray-300 hover:text-white transition">About</a>
+            <a href="#skills" class="text-gray-300 hover:text-white transition">Skills</a>
+            <a href="#resume" class="text-gray-300 hover:text-white transition">Resume</a>
+            <a href="#projects" class="text-gray-300 hover:text-white transition">Projects</a>
+            <a href="#contact" class="text-gray-300 hover:text-white transition">Contact</a>
+          </div>
+          <a href="#contact" class="px-4 py-2 bg-blue-600 hover:bg-blue-700 rounded-full transition text-white ml-12">Hire Me</a>
+        </div>
+      </nav>
+      <div class="max-w-4xl mx-auto text-center relative z-10">
+        <h1 class="text-6xl md:text-8xl font-bold mb-4 text-white">
+          I'm Genius
+        </h1>
+        <p class="text-2xl md:text-3xl text-blue-400 mb-8 font-light">
+          Senior Software Engineer
+        </p>
+        <p class="text-lg text-gray-300 mb-12 max-w-2xl mx-auto">
+          Building Modern And Clear Software Product
+        </p>
+        <div class="flex gap-4 justify-center">
+          <a href="#projects" class="px-8 py-3 bg-blue-600 hover:bg-blue-700 rounded-full transition font-medium">
+            View Work
+          </a>
+          <a href="/cv.pdf" download class="px-8 py-3 bg-gray-800 hover:bg-gray-700 rounded-full transition font-medium flex items-center gap-2 justify-center">
+            <i class="fa-solid fa-download"></i>
+            <span>Download CV</span>
+          </a>
+        </div>
+      </div>
+    </section>
+
+    <!-- About Section -->
+    <section id="about" class="py-32 px-4">
+      <div class="max-w-4xl mx-auto">
+        <h2 class="text-5xl font-bold mb-12 text-center">About</h2>
+        <p class="text-xl text-gray-300 leading-relaxed text-center mb-12">
+          I'm a passionate full-stack developer with expertise in modern web technologies. 
+          I love creating efficient, scalable, and user-friendly applications.
+        </p>
+        <div class="grid md:grid-cols-2 gap-6 max-w-2xl mx-auto">
+          <div class="bg-gray-800/50 rounded-lg p-6 border border-gray-700/50">
+            <p class="text-gray-400 text-sm mb-2">Email</p>
+            <p class="text-white">zeromiyazawa990@gmail.com</p>
+          </div>
+          <div class="bg-gray-800/50 rounded-lg p-6 border border-gray-700/50">
+            <p class="text-gray-400 text-sm mb-2">Phone</p>
+            <p class="text-white">+1 806 544 3707</p>
+          </div>
+          <div class="bg-gray-800/50 rounded-lg p-6 border border-gray-700/50">
+            <p class="text-gray-400 text-sm mb-2">Birthday</p>
+            <p class="text-white">January 10, 1996</p>
+          </div>
+          <div class="bg-gray-800/50 rounded-lg p-6 border border-gray-700/50">
+            <p class="text-gray-400 text-sm mb-2">Telegram</p>
+            <p class="text-white">@zeromiyazawa</p>
+          </div>
+          <div class="bg-gray-800/50 rounded-lg p-6 border border-gray-700/50 md:col-span-2">
+            <p class="text-gray-400 text-sm mb-2">Availability</p>
+            <p class="text-green-400 font-medium">Available for freelance projects</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Skills Section -->
+    <section id="skills" class="py-32 px-4 bg-gray-800/30">
+      <div class="max-w-4xl mx-auto">
+        <h2 class="text-5xl font-bold mb-12 text-center">Skills</h2>
+        <Skills client:load />
+      </div>
+    </section>
+
+    <!-- Projects Section -->
+    <section id="projects" class="py-32 px-4">
+      <div class="max-w-6xl mx-auto">
+        <h2 class="text-5xl font-bold mb-16 text-center">Projects</h2>
+        <div class="grid md:grid-cols-2 lg:grid-cols-3 gap-8">
+          {projects.map((project: any) => (
+            <div class="group bg-gray-800/50 backdrop-blur rounded-2xl p-8 hover:bg-gray-800/70 transition-all duration-300 border border-gray-700/50 hover:border-blue-500/50">
+              <h3 class="text-2xl font-bold mb-4 group-hover:text-blue-400 transition">{project.title}</h3>
+              <p class="text-gray-400 mb-6 leading-relaxed">{project.description}</p>
+              <p class="text-sm text-blue-400 mb-6 font-mono">{project.tech}</p>
+              <div class="flex gap-4">
+                {project.link && (
+                  <a href={project.link} class="text-sm text-gray-300 hover:text-blue-400 transition flex items-center gap-1">
+                    Live →
+                  </a>
+                )}
+                {project.github && (
+                  <a href={project.github} class="text-sm text-gray-300 hover:text-blue-400 transition flex items-center gap-1">
+                    Code →
+                  </a>
+                )}
+              </div>
+            </div>
+          ))}
+        </div>
+      </div>
+    </section>
+
+    <!-- Contact Section -->
+    <section id="contact" class="py-32 px-4 bg-gradient-to-br from-gray-900 via-blue-900/20 to-gray-900">
+      <div class="max-w-4xl mx-auto text-center">
+        <h2 class="text-5xl font-bold mb-8">Get In Touch</h2>
+        <p class="text-xl text-gray-300 mb-12">
+          Let's work together on your next project
+        </p>
+        <div class="flex gap-8 justify-center flex-wrap">
+          <a href="mailto:zeromiyazawa990@gmail.com" class="group flex flex-col items-center gap-2">
+            <div class="w-16 h-16 bg-gray-800 rounded-full flex items-center justify-center group-hover:bg-blue-600 transition">
+              <span class="text-2xl">✉</span>
+            </div>
+            <span class="text-gray-300 group-hover:text-blue-400 transition">Email</span>
+          </a>
+          <a href="https://github.com/zero-dev-dot" class="group flex flex-col items-center gap-2">
+            <div class="w-16 h-16 bg-gray-800 rounded-full flex items-center justify-center group-hover:bg-blue-600 transition">
+              <span class="text-2xl">⚡</span>
+            </div>
+            <span class="text-gray-300 group-hover:text-blue-400 transition">GitHub</span>
+          </a>
+          <a href="https://linkedin.com/in/zeromiyazawa" class="group flex flex-col items-center gap-2">
+            <div class="w-16 h-16 bg-gray-800 rounded-full flex items-center justify-center group-hover:bg-blue-600 transition">
+              <span class="text-2xl">💼</span>
+            </div>
+            <span class="text-gray-300 group-hover:text-blue-400 transition">LinkedIn</span>
+          </a>
+        </div>
+      </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="py-8 text-center text-gray-500 border-t border-gray-800">
+      <p>&copy; 2024 Zero Miyazawa</p>
+    </footer>
+  </main>
+</Layout>
